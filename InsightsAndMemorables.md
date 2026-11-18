@@ -455,3 +455,15 @@ without passing the names as character strings.
 - Removing invalid rows makes a dataset look clean, but “clean” and “information-preserving” are not the same thing.
 
 - `{{columns}}` is useful when I want a function to receive actual tidyverse column expressions rather than column names stored as strings.
+
+### Where does `bind_rows()` get the station name?
+
+`names(station_files) <- station_names` finally made sense when I tried `station_files[["Nairn"]]`. The value is still `"data/nairn_raw.tsv"`, and `"Nairn"` is the name attached to it. `map()` carries that name over to the cleaned table. Then `bind_rows(.id = "station")` gives me `"Nairn"` as a value I can actually filter on.
+
+### `{{ columns }}` and `input$measurement` do different jobs
+
+I used Andrew’s `{{ }}` example in `weather_to_long()`. `{{ columns }}` passes my choice of columns to `pivot_longer()`. By the time someone picks `"rain (mm)"` in the app, it is already a **value** in the `measurement` column. That explains why the Shiny part only needs `filter(measurement == input$measurement)`.
+
+- `map(read_clean_weather2)` reminds me of JavaScript’s `.map()`. I pass the function itself, and each filepath becomes its argument in turn.
+- Both plots call `selected_weather()`. Adding the station condition in that one place updates the data for both plots.
+- From Andrew’s Week 7 feedback: `tidyr::unite()` does much the same job as my `combine_columns()`. `lubridate::ym()` gives me a `Date`, while `zoo::as.yearmon()` lets me keep just the year and month. He also pointed out that my five-column loop is fine at this scale. ( ͡° ͜ʖ ͡°)
