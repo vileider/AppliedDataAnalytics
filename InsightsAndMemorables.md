@@ -467,3 +467,25 @@ Plots are objects: A ggplot can be stored, passed to another function and retrie
 Reusable functions: Combining file discovery, loading and cleaning into one function makes it easier to process additional weather stations.
 
 Data cleaning: My cleaning approach reduced the Nairn dataset from 1,073 to 946 rows. I need to consider whether removing every row with a missing measurement is appropriate for future analysis.
+
+# Insights
+
+R Markdown combines documentation and executable R code, making reports easier to reproduce.
+
+YAML indentation is part of the syntax, not just formatting.
+
+echo = FALSE hides code, while code_folding allows readers to show or hide it themselves.
+
+Variables can be shared between R chunks, provided they have been created earlier.
+
+Relative paths depend on the working directory. I don't necessarily need setwd().
+
+BibTeX makes referencing easier by automatically generating a bibliography.
+
+# Memorables
+
+The most surprising thing today was discovering how much R Markdown can do without Shiny. I spent time trying to create my own button, only to discover that the functionality was already built in!
+
+I also found it interesting that I can write code, generate plots, create tables and include references in a single document.
+
+I can now see how this could be useful for my final assessment, particularly for generating reports from my existing computer equipment forecasting application.

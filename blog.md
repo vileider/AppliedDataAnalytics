@@ -94,3 +94,16 @@ I started by using list.files() and map() to load multiple weather datasets into
 Initially, I considered replacing my existing for loops with map(), but I realised that doing so made the cleaning process more complicated. I decided to keep the loops where they were easier to understand.
 
 The most interesting part was discovering that ggplot objects can be stored in a list, just like data frames. I used map() to create a separate plot for each weather station and worked on displaying these plots in Shiny using a dropdown menu.
+### 29/11/2026
+
+Today I started working with R Markdown, which is something new to me. I learned how to combine normal text with R code and generate an HTML report using Knit.
+
+At first, I was confused about how Markdown formatting works, especially YAML. I didn't realise that indentation was so important, and a few spaces were enough to break the whole document.
+
+I also experimented with showing and hiding R code. Initially, I tried adding a Shiny button to toggle the code visibility, but that didn't work as expected. Eventually, I discovered that R Markdown already supports this through code_folding.
+
+I reused the nycflights13 dataset to create a table using knitr::kable() and tested sharing variables between different R chunks. I also created my first BibTeX file and successfully generated a bibliography.
+
+Finally, I investigated working directories and discovered that R Markdown uses the document's folder as its default working directory when knitting.
+
+I completed the five main exercises. I still need to experiment with passing parameters to reports, which I will leave for tomorrow.
