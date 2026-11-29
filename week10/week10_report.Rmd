@@ -80,3 +80,17 @@ new_flights %>%
 path <- getwd()
 print(path)
 ```
+<!-- .rmd by default set relaive directory to "self path" and I do not need to do use setwd() -->
+
+
+
+# very RAW weather dataset
+```{r exercise5andahalf, echo TRUE}
+weather <- read_tsv(
+  "data/nairn_raw.tsv",
+  show_col_types = FALSE,
+  name_repair = "unique_quiet"
+)
+
+knitr::kable(head(weather))
+```

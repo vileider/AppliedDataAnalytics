@@ -737,6 +737,103 @@ script in an RStudio project?</p>
 <pre class="r"><code>path &lt;- getwd()
 print(path)</code></pre>
 <pre><code>## [1] &quot;C:/projects/AppliedDataAnalytics/week10&quot;</code></pre>
+<!-- .rmd by default set relaive directory to "self path" and I do not need to do use setwd() -->
+</div>
+<div id="very-raw-weather-dataset" class="section level1">
+<h1>very RAW weather dataset</h1>
+<pre class="r"><code>weather &lt;- read_tsv(
+  &quot;data/nairn_raw.tsv&quot;,
+  show_col_types = FALSE,
+  name_repair = &quot;unique_quiet&quot;
+)
+
+knitr::kable(head(weather))</code></pre>
+<table>
+<colgroup>
+<col width="7%" />
+<col width="4%" />
+<col width="17%" />
+<col width="17%" />
+<col width="14%" />
+<col width="14%" />
+<col width="17%" />
+<col width="7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">yyyy</th>
+<th align="right">mm</th>
+<th align="left">tmax (degC)</th>
+<th align="left">tmin (degC)</th>
+<th align="left">af (days)</th>
+<th align="left">rain (mm)</th>
+<th align="left">sun (hours)</th>
+<th align="left">…8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1931</td>
+<td align="right">1</td>
+<td align="left">5</td>
+<td align="left">0.6</td>
+<td align="left">11</td>
+<td align="left">78.4</td>
+<td align="left">43.4</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="right">1931</td>
+<td align="right">2</td>
+<td align="left">6.7</td>
+<td align="left">0.7</td>
+<td align="left">7</td>
+<td align="left">48.9</td>
+<td align="left">63.6</td>
+<td align="left">NA</td>
+</tr>
+<tr class="odd">
+<td align="right">1931</td>
+<td align="right">3</td>
+<td align="left">6.2</td>
+<td align="left">-1.5</td>
+<td align="left">19</td>
+<td align="left">37.6</td>
+<td align="left">145.4</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="right">1931</td>
+<td align="right">4</td>
+<td align="left">10.4</td>
+<td align="left">3.1</td>
+<td align="left">3</td>
+<td align="left">44.6</td>
+<td align="left">110.1</td>
+<td align="left">NA</td>
+</tr>
+<tr class="odd">
+<td align="right">1931</td>
+<td align="right">5</td>
+<td align="left">13.2</td>
+<td align="left">6.1</td>
+<td align="left">1</td>
+<td align="left">63.7</td>
+<td align="left">167.4</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="right">1931</td>
+<td align="right">6</td>
+<td align="left">15.4</td>
+<td align="left">8</td>
+<td align="left">0</td>
+<td align="left">87.8</td>
+<td align="left">150.3</td>
+<td align="left">NA</td>
+</tr>
+</tbody>
+</table>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Bogdan2026" class="csl-entry">
 Todorow, Bogdan. 2028. <em>Myvisuals: Super Visuals of the Bogdan</em>.
