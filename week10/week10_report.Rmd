@@ -1,0 +1,16 @@
+---
+title: "week10_report"
+output: html_document
+---
+
+# Exercise 1
+## Create a new R markdown document and knit it into either Word or HTML format. Experiment with 
+## adding new text, lists, titles etc. Make sure it still knits.
+
+
+# Title
+## Subtitle
+**Bold**
+*italic*
+- list
+1. numbered item
