@@ -94,3 +94,24 @@ This was a hard one. I started the Shiny weather app on Saturday and I’ve been
 Today I added the station selector. My first version had `Nairn` and `Dunstaffnage` written directly into the code. Then I thought, what happens when I add Braemar? The station name is already in the filename, so why type it again? I used `list.files()` to find the weather files and `map()` to run my cleaning function on each one. Now I should be able to drop another file with the same layout into `data/`, restart the app and see the station in the dropdown.
 
 One thing I nearly missed was the plot title. I had made the data respond to the dropdown, but the title still said “Nairn”. I could have been looking at rainfall in Dunstaffnage with a perfectly convincing Nairn label. That gives me a simple way to test it: keep `rain (mm)` selected, switch the station and check what happens to both plots and their titles. 
+### 22/11/2026
+This week, I continued working on my weather application, focusing on lists and the purrr package.
+
+I started by using list.files() and map() to load multiple weather datasets into a list. I then created a new function, create_packOf_weathers_from_folder(), which handles finding, loading and cleaning all the datasets automatically.
+
+Initially, I considered replacing my existing for loops with map(), but I realised that doing so made the cleaning process more complicated. I decided to keep the loops where they were easier to understand.
+
+The most interesting part was discovering that ggplot objects can be stored in a list, just like data frames. I used map() to create a separate plot for each weather station and worked on displaying these plots in Shiny using a dropdown menu.
+### 29/11/2026
+
+Today I started working with R Markdown, which is something new to me. I learned how to combine normal text with R code and generate an HTML report using Knit.
+
+At first, I was confused about how Markdown formatting works, especially YAML. I didn't realise that indentation was so important, and a few spaces were enough to break the whole document.
+
+I also experimented with showing and hiding R code. Initially, I tried adding a Shiny button to toggle the code visibility, but that didn't work as expected. Eventually, I discovered that R Markdown already supports this through code_folding.
+
+I reused the nycflights13 dataset to create a table using knitr::kable() and tested sharing variables between different R chunks. I also created my first BibTeX file and successfully generated a bibliography.
+
+Finally, I investigated working directories and discovered that R Markdown uses the document's folder as its default working directory when knitting.
+
+I completed the five main exercises. I still need to experiment with passing parameters to reports, which I will leave for tomorrow.

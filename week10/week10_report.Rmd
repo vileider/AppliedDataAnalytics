@@ -1,0 +1,96 @@
+---
+title: "week10_report"
+output: 
+  html_document:
+    code_folding: hide
+bibliography: references.bib
+---
+
+# Exercise 1
+## Create a new R markdown document and knit it into either Word or HTML format. Experiment with 
+## adding new text, lists, titles etc. Make sure it still knits.
+
+
+# Title
+## Subtitle
+**Bold**
+*italic*
+- list
+1. numbered item
+
+# Exercise 2
+## Add a new R chunk and create a plot.
+## Make sure you can either print the code or hide the code. Hint: echo = TRUE or echo = FALSE.
+
+<!-- ```{r exercise2, echo = TRUE} -->
+<!-- knitr::opts_chunk$set(echo = FALSE) -->
+<!-- ``` -->
+
+
+```{r exercise2, echo = FALSE}
+plot(pressure)
+```
+<!-- I just wanted to test show hide -->
+
+
+```{r exercise2and_a_half, echo = TRUE}
+plot(pressure)
+```
+
+# Exercise 3
+## Experiment by creating a summary from one of 
+## the datasets we’ve used before and printing it 
+## using knitr::kable. For example:
+
+```{r excercise3andhalf , echo true}
+# funny, once I added "R EXERCISE..." IT COLOURED the code
+library(nycflights13)
+library(tidyverse)
+library(nycflights13)
+
+print(names(flights))
+new_flights <-flights
+
+```
+
+<!-- I can have access from one chunbk to another -->
+```{r excercise3, echo false}
+new_flights %>%
+  count(carrier, origin) %>%
+  knitr::kable()
+```
+
+# Exercise 4
+# Try create a BibTeX file and adding a reference to the document.
+
+
+#I am proudly presenting bibliography [@Bogdan2026]
+
+<!-- works, I will use it in th eneires future -->
+
+
+#Exercise 5
+#Try to read in one of the weather datasets. 
+#How does the R markdown document treat the working 
+#directory differently to an R script in an RStudio project?
+
+<!-- lets see getwd() -->
+```{r excercise5, echo false}
+
+path <- getwd()
+print(path)
+```
+<!-- .rmd by default set relaive directory to "self path" and I do not need to do use setwd() -->
+
+
+
+# very RAW weather dataset
+```{r exercise5andahalf, echo TRUE}
+weather <- read_tsv(
+  "data/nairn_raw.tsv",
+  show_col_types = FALSE,
+  name_repair = "unique_quiet"
+)
+
+knitr::kable(head(weather))
+```
