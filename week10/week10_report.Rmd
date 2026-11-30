@@ -94,3 +94,19 @@ weather <- read_tsv(
 
 knitr::kable(head(weather))
 ```
+
+# Extension Work
+# It is possible to create multiple reports from a single
+# .Rmd file by passing it parameters. Experiment with 
+# the work completed in Part 8 to pass the data frame to an R markdown 
+# document and producing a plot.
+
+```{r extension_work, echo = TRUE}
+library(tidyverse)
+# going up one lvl
+source("../week9/functions/mostly_weather_functions.R")
+
+nairn <- read_clean_weather2(
+  "data/nairn_raw.tsv"
+)
+```
