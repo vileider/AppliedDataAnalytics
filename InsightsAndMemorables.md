@@ -501,3 +501,21 @@ The most surprising thing today was discovering how much R Markdown can do witho
 I also found it interesting that I can write code, generate plots, create tables and include references in a single document.
 
 I can now see how this could be useful for my final assessment, particularly for generating reports from my existing computer equipment forecasting application.
+
+### Insights
+
+I can pass an entire data frame to R Markdown using parameters.
+
+rmarkdown::render() allows me to generate HTML reports programmatically.
+
+eval = FALSE prevents code from being executed during knitting.
+
+I can execute individual chunks manually without knitting the entire document.
+
+Reusing one R Markdown document allows me to generate multiple reports without duplicating code.
+
+### Memorables
+
+I did not realise that I could execute individual chunks by pressing the Run button inside an R Markdown document. I thought that Knit was the only way to execute the code.
+
+I also learned how to generate multiple HTML reports automatically, which will be particularly useful for my final Shiny application assessment.

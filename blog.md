@@ -115,3 +115,14 @@ I reused the nycflights13 dataset to create a table using knitr::kable() and tes
 Finally, I investigated working directories and discovered that R Markdown uses the document's folder as its default working directory when knitting.
 
 I completed the five main exercises. I still need to experiment with passing parameters to reports, which I will leave for tomorrow.
+
+### 3/12/2026
+Today I continued working on the extension task from Week 10. The main objective was to generate multiple reports from a single R Markdown document by passing different datasets as parameters.
+
+I reused my solution from Week 8 to combine and clean the weather datasets and created a new function called save_weather_report(), which uses rmarkdown::render() to generate HTML reports.
+
+I experienced some difficulties with relative paths and recursive rendering. Initially, I did not understand why I needed to set eval = FALSE. I eventually realised that the document was trying to render itself while already being rendered.
+
+I also discovered that I could execute individual R chunks using the Run button without knitting the entire document. This was something I was not aware of before.
+
+Eventually, I discovered that I could execute individual chunks by pressing the Run button. I then used a for loop to generate four separate HTML reports, one for each weather station.
