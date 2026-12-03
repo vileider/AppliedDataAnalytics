@@ -4,7 +4,11 @@ output:
   html_document:
     code_folding: hide
 bibliography: references.bib
+params:
+  weather_data: !r NULL
 ---
+<!-- https://pkg.yihui.org/rmarkdown-book/params-declare -->
+
 
 # Exercise 1
 ## Create a new R markdown document and knit it into either Word or HTML format. Experiment with 
@@ -101,12 +105,85 @@ knitr::kable(head(weather))
 # the work completed in Part 8 to pass the data frame to an R markdown 
 # document and producing a plot.
 
-```{r extension_work, echo = TRUE}
-library(tidyverse)
-# going up one lvl
-source("../week9/functions/mostly_weather_functions.R")
+# ```{r extension_work, echo = TRUE}
+# library(tidyverse)
+# # going up one lvl in directory
+# source("../week9/functions/mostly_weather_functions.R")
+# 
+# nairn <- read_clean_weather2(
+#   "data/nairn_raw.tsv"
+# )
+# ```
+#I need different approach
 
-nairn <- read_clean_weather2(
-  "data/nairn_raw.tsv"
+#Lets prepare data
+
+```{r extension_w_combining_and_cleaning, echo = TRUE}
+# source("../week8/functions/mostly_weather_functions.R")
+#most recent functions are in week9 
+source("../week9/functions/mostly_weather_functions.R")
+station_files <- list.files(
+  "data",
+  pattern = "_raw\\.tsv$",
+  full.names = TRUE
 )
+
+station_names <- basename(station_files) %>%
+  str_remove("_raw\\.tsv$") %>%
+  str_to_title()
+
+names(station_files) <- station_names
+
+weather_long <- station_files %>%
+  map(read_clean_weather2) %>%
+  bind_rows(.id = "station") %>%
+  pivot_longer(
+    cols = -c(station, year_month),
+    names_to = "measurement",
+    values_to = "value"
+  )
+
+print(head(weather_long))
+```
+
+#I need this function to save a report
+
+```{r e_w_saving, echo = TRUE}
+save_weather_report <- function(dataset, filename) {
+  rmarkdown::render(
+    "week10_report.Rmd",
+    output_file = filename,
+    params = list(weather_data = dataset)
+  )
+}
+```
+
+#Pick a data and execute funciton
+
+```{r e_w_pick_set_and_generate, echo = TRUE, eval = FALSE}
+#I will use for loop(sorry Andrew) to generate for all datasets
+for (chosen_station in unique(weather_long$station)) {
+
+  selected_weather <- weather_long %>%
+    filter(
+      station == chosen_station,
+      measurement == "tmax (degC)"
+    )
+
+  save_weather_report(
+    selected_weather,
+    paste0(chosen_station, "_report.html")
+  )
+}
+```
+#Creating visualisation and passing dataset
+
+
+```{r e_w_plotting, echo = TRUE}
+if (!is.null(params$weather_data)) {
+  ggplot(params$weather_data, 
+         aes(x = year_month, y = value)) +
+    geom_line() +
+    zoo::scale_x_yearmon(format = "%Y")
+}
 ```
