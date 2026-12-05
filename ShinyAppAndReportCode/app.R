@@ -4,6 +4,9 @@
 library(shiny)
 #tidyverse for cleaning(sic*), combining, visualizing etc. 
 library(tidyverse)
+#adding plot funciton(just 1 fo now)
+source("functions/plot_functions.R")
+
 #Starting the same approach as in week 9
 # I want to load all my room datasets automatically
 room_files <- list.files(
@@ -36,10 +39,15 @@ ui <- fluidPage(
     multiple = TRUE
   ),
   
-  tableOutput("asset_summary")
+  tableOutput("asset_summary"),
+  plotOutput("purchase_history")
 )
 
 server <- function(input, output, session) {
+  # using my function with selected dataset
+  output$purchase_history <- renderPlot({
+    create_purchase_plot(selected_assets())
+  })
   
 # I want to combine only the selected data sets
   selected_assets <- reactive({
