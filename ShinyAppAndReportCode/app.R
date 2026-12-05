@@ -20,11 +20,12 @@ room_datasets <- room_files %>%
   map(read_csv)
 
 names(room_datasets) <- basename(room_files)
-print(names(room_datasets))
+#print(names(room_datasets))
 # all good [1] "room231.csv"   "room233.csv"   "storeroom.csv"
 
 ui <- fluidPage(
   titlePanel("UHI Computing Equipment Forecast"),
+  
   # I want the user to decide how long we should keep our equipment
   sliderInput(
     inputId = "lifespan",
@@ -34,24 +35,19 @@ ui <- fluidPage(
     value = 5,
     step = 1
   ),
+  
   # I want to be able to select more than one room
-  selectInput(
+  checkboxGroupInput(
     inputId = "rooms",
-    label = "Pick a room:",
+    label = "Pick rooms:",
     choices = names(room_datasets),
-    checkboxGroupInput(
-      inputId = "rooms",
-      label = "Pick rooms:",
-      choices = names(room_datasets),
-      selected = names(room_datasets)
-    ),
-    multiple = TRUE
+    selected = names(room_datasets)
   ),
   
   tableOutput("asset_summary"),
-  plotOutput("purchase_history")
+  #plotOutput("purchase_history"),
+  plotOutput("replacement_forecast")
 )
-
 server <- function(input, output, session) {
   # using my function with selected dataset
   output$purchase_history <- renderPlot({
@@ -79,6 +75,16 @@ server <- function(input, output, session) {
       input$lifespan
     )
     
+  })
+ # 
+  # observe({
+  #   print(input$lifespan)
+  #   print(unique(forecast_data()$replacement_year))
+  # })
+  
+  # forecast changes when I move the slider
+  output$replacement_forecast <- renderPlot({
+    create_forecast_plot(forecast_data())
   })
 }
 
