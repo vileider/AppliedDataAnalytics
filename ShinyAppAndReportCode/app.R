@@ -6,7 +6,8 @@ library(shiny)
 library(tidyverse)
 #adding plot funciton(just 1 fo now)
 source("functions/plot_functions.R")
-
+# using forecas function
+source("functions/forecast_functions.R")
 #Starting the same approach as in week 9
 # I want to load all my room datasets automatically
 room_files <- list.files(
@@ -24,7 +25,15 @@ print(names(room_datasets))
 
 ui <- fluidPage(
   titlePanel("UHI Computing Equipment Forecast"),
-  
+  # I want the user to decide how long we should keep our equipment
+  sliderInput(
+    inputId = "lifespan",
+    label = "Equipment lifespan (years):",
+    min = 3,
+    max = 15,
+    value = 5,
+    step = 1
+  ),
   # I want to be able to select more than one room
   selectInput(
     inputId = "rooms",
@@ -61,6 +70,15 @@ server <- function(input, output, session) {
   output$asset_summary <- renderTable({
     selected_assets() %>%
       count(Location, name = "Assets")
+  })
+  # Now my forecast should react to selected rooms and lifespan
+  forecast_data <- reactive({
+    
+    calculate_replacement(
+      selected_assets(),
+      input$lifespan
+    )
+    
   })
 }
 

@@ -1,4 +1,4 @@
-# I want to see how much we spent on equipment each year
+# I want to see how much my department spent on equipment each year
 create_purchase_plot <- function(dataset) {
 
   dataset %>%
