@@ -27,7 +27,12 @@ ui <- fluidPage(
     inputId = "rooms",
     label = "Pick a room:",
     choices = names(room_datasets),
-    selected = names(room_datasets),
+    checkboxGroupInput(
+      inputId = "rooms",
+      label = "Pick rooms:",
+      choices = names(room_datasets),
+      selected = names(room_datasets)
+    ),
     multiple = TRUE
   ),
   
@@ -36,6 +41,19 @@ ui <- fluidPage(
 
 server <- function(input, output, session) {
   
+# I want to combine only the selected data sets
+  selected_assets <- reactive({
+    req(input$rooms)
+    
+    room_datasets[input$rooms] %>%
+      bind_rows()
+  })
+  
+  # lets see how many assets are in the selected rooms..
+  output$asset_summary <- renderTable({
+    selected_assets() %>%
+      count(Location, name = "Assets")
+  })
 }
 
 shinyApp(ui = ui, server = server)
