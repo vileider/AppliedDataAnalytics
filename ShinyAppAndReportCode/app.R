@@ -25,7 +25,9 @@ names(room_datasets) <- basename(room_files)
 
 ui <- fluidPage(
   titlePanel("UHI Computing Equipment Forecast"),
-  
+  fluidRow(
+    column(
+      width = 5,
   # I want the user to decide how long we should keep our equipment
   sliderInput(
     inputId = "lifespan",
@@ -43,9 +45,11 @@ ui <- fluidPage(
     choices = names(room_datasets),
     selected = names(room_datasets)
   ),
-  
+    ),
   tableOutput("asset_summary"),
+  ),
   #plotOutput("purchase_history"),
+  tableOutput("forecast_summary"),
   plotOutput("replacement_forecast")
 )
 server <- function(input, output, session) {
@@ -85,6 +89,19 @@ server <- function(input, output, session) {
   # forecast changes when I move the slider
   output$replacement_forecast <- renderPlot({
     create_forecast_plot(forecast_data())
+  })
+  
+  # I also want to see the actual numbers behind my forecast
+  output$forecast_summary <- renderTable({
+    
+    forecast_data() %>%
+      group_by(replacement_year) %>%
+      summarise(
+        assets_to_replace = n(),
+        estimated_cost = sum(purchase_cost, na.rm = TRUE)
+      ) %>%
+      arrange(replacement_year)
+    
   })
 }
 
