@@ -2,7 +2,7 @@
 # Shiny Library for my web app
 #https://mastering-shiny.org/basic-app.html
 library(shiny)
-#tidyverse for cleaning(sic*), combining, visualising etc. 
+#tidyverse for cleaning(sic*), combining, visualizing etc. 
 library(tidyverse)
 
 ui <- fluidPage(
