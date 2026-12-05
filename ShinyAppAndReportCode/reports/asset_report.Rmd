@@ -1,0 +1,51 @@
+
+---
+title: "Computing Equipment Forecast Report"
+output: html_document
+params:
+  asset_data: !r NULL
+  lifespan: 5
+---
+
+```{r setup, include = FALSE}
+library(tidyverse)
+
+#Reusing my functions from my Shiny App
+source("../functions/plot_functions.R", local = TRUE)
+source("../functions/forecast_functions.R", local = TRUE)
+
+# I want to test my report with room 231
+assets <- params$asset_data
+
+if (is.null(assets)) {
+  assets <- read_csv("..//data/room231.csv",
+                     show_col_types = FALSE)
+}
+
+forecast <- calculate_replacement(assets, params$lifespan)
+```
+
+# Equipment Report {.tabset}
+## Overview
+
+This  report contains `r nrow(assets)` assets.
+
+Equipment lifespan: `r params$lifespan` years .
+
+```{r asset_summary, echo = FALSE}
+assets %>%
+  count(Location, name = "Assets") %>%
+  knitr::kable()
+```
+
+# Purchase History
+
+```{r purchase_history, echo = FALSE}
+create_purchase_plot(assets)
+```
+
+## Replacement Forecast
+
+```{r replacement_forecast, echo = FALSE}
+create_forecast_plot(forecast)
+```

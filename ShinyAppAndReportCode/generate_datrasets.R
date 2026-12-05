@@ -1,3 +1,5 @@
+#this was cut and paste her from app.R after cxreating datasets
+
 #reading assets
 asset_data <- read_csv("data/Computing_Rooms_Asset_Report.csv")
 #Divide into 3 diferent datasets to match task description
