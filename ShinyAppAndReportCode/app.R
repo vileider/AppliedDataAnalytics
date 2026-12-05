@@ -45,6 +45,8 @@ ui <- fluidPage(
     choices = names(room_datasets),
     selected = names(room_datasets)
   ),
+  #creating report
+  downloadButton("download_report", "Generate Report"),
     ),
   tableOutput("asset_summary"),
   ),
@@ -103,6 +105,29 @@ server <- function(input, output, session) {
       arrange(replacement_year)
     
   })
+ 
+  
+  #Passing my selected assets and lifespan to Rmd
+  # https://shiny.posit.co/r/articles/build/generating-reports/
+  output$download_report <- downloadHandler(
+    
+    filename = function() {
+      paste0("asset_report_", Sys.Date(), ".html")
+    },
+    
+    content = function(file) {
+      
+      rmarkdown::render(
+        input = "reports/asset_report.Rmd",
+        output_file = I(file),
+        params = list(
+          asset_data = selected_assets(),
+          lifespan = input$lifespan
+        ),
+        envir = new.env(parent = globalenv())
+      )
+    }
+  )
 }
 
 shinyApp(ui = ui, server = server)
