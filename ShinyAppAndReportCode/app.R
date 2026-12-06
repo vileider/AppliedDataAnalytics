@@ -53,8 +53,23 @@ ui <- fluidPage(
   tableOutput("asset_summary"),
   ),
   #plotOutput("purchase_history"),
-  tableOutput("forecast_summary"),
-  plotOutput("replacement_forecast")
+  # tableOutput("forecast_summary"),
+  # plotOutput("replacement_forecast")
+  #(edit: enchacing UI)
+  
+  tabsetPanel(
+    tabPanel(
+      "Replacement budget",
+      h3(textOutput("current_budget", inline = TRUE)),
+      plotOutput("replacement_forecast"),
+      h4("Annual replacement costs"),
+      tableOutput("forecast_summary")
+    ),
+    tabPanel(
+      "Purchase history",
+      plotOutput("purchase_history")
+    )
+  )
 )
 server <- function(input, output, session) {
   # using my function with selected dataset

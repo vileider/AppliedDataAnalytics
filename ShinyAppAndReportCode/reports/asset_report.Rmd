@@ -78,7 +78,7 @@ summarise_forecast(forecast) %>%
   knitr::kable()
 ```
 
-## Age of teh equipment
+## Age of the equipment
 
 ```{r equipment_age, echo = FALSE}
 create_age_plot(assets)
