@@ -1,3 +1,4 @@
+library(tidyverse)
 #this was cut and paste her from app.R after cxreating datasets
 
 #reading assets
@@ -24,7 +25,7 @@ write_csv(room231, "data/room231.csv")
 write_csv(room233, "data/room233.csv")
 write_csv(storeroom, "data/storeroom.csv")
 
-library(tidyverse)
+
 
 # I will keep onyl collumns relevant to equipment purchase forcast
 asset_data <- read_csv("data/Computing_Rooms_Asset_Report.csv") %>%
