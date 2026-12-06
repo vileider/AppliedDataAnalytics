@@ -8,6 +8,7 @@ library(tidyverse)
 source("functions/plot_functions.R")
 # using forecas function
 source("functions/forecast_functions.R")
+source("functions/reusable_functions.R")
 #Starting the same approach as in week 9
 # I want to load all my room datasets automatically
 room_files <- list.files(
@@ -19,7 +20,7 @@ room_files <- list.files(
 room_datasets <- room_files %>%
   map(read_csv)
 
-names(room_datasets) <- basename(room_files)
+room_datasets <- load_room_datasets("data")
 #print(names(room_datasets))
 # all good [1] "room231.csv"   "room233.csv"   "storeroom.csv"
 
@@ -65,7 +66,8 @@ server <- function(input, output, session) {
     req(input$rooms)
     
     room_datasets[input$rooms] %>%
-      bind_rows()
+      #after cleaning loaction based on file name
+      bind_rows(.id = "Location")
   })
   
   # lets see how many assets are in the selected rooms..

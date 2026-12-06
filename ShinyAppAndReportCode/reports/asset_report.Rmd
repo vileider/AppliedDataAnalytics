@@ -13,14 +13,33 @@ library(tidyverse)
 #Reusing my functions from my Shiny App
 source("../functions/plot_functions.R", local = TRUE)
 source("../functions/forecast_functions.R", local = TRUE)
-
+source("../functions/reusable_functions.R", local = TRUE)
 # I want to test my report with room 231
 assets <- params$asset_data
 
+# If no datasets are from Shiny,I will use all rooms
+# if (is.null(assets)) {
+# 
+#   room_files <- list.files(
+#     "../data",
+#     pattern = "^(room231|room233|storeroom)\\.csv$",
+#     full.names = TRUE
+#   )
+# 
+#   room_datasets <- room_files %>%
+#     map(read_csv)
+# 
+#   names(room_datasets) <- basename(room_files)
+# 
+#   assets <- room_datasets %>%
+#     bind_rows(.id = "Location")
+# }
 if (is.null(assets)) {
-  assets <- read_csv("../data/room231.csv",
-                     show_col_types = FALSE)
+  assets <- load_room_datasets("../data") %>%
+    bind_rows(.id = "Location")
 }
+
+
 
 forecast <- calculate_replacement(assets, params$lifespan)
 ```
