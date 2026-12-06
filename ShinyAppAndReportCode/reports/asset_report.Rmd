@@ -49,3 +49,11 @@ create_purchase_plot(assets)
 ```{r replacement_forecast, echo = FALSE}
 create_forecast_plot(forecast)
 ```
+
+
+
+## Age of teh equipment
+
+```{r equipment_age, echo = FALSE}
+create_age_plot(assets)
+```

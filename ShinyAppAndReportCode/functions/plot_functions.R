@@ -42,3 +42,22 @@ create_forecast_plot <- function(dataset, max_lifespan = 15) {
     ) +
     theme_minimal()
 }
+
+# I need a function see how old our equipment is,
+# I am trying to make it more generic to avoid hardcoding dates
+create_age_plot <- function(dataset) {
+  dataset %>%
+    mutate(
+      age = lubridate::year(Sys.Date()) -
+        lubridate::year(`Purchase Date`)
+    ) %>%
+    ggplot( aes(x = age)) +
+    geom_histogram(binwidth = 1, boundary = -0.5) +
+    facet_wrap(vars(Location) )+
+    labs(
+      title = "Equipment age distributions ",
+      x = "Equipment age (years)",
+      y = "Number  of assets"
+    ) +
+    theme_minimal()
+}
