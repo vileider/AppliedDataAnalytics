@@ -67,7 +67,9 @@ create_purchase_plot(assets)
 ```
 
 ## Replacement Forecast
-
+### This year's budget includes equipment due for replacement this year and equipment
+### that has already reached the selected lifespan. I used the original purchase
+### price of each asset to estimate its replacement cost.
 ```{r replacement_forecast, echo = FALSE}
 create_forecast_plot(forecast)
 ```
