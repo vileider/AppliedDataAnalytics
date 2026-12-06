@@ -100,18 +100,22 @@ server <- function(input, output, session) {
   })
   
   # I also want to see the actual numbers behind my forecast
+  # output$forecast_summary <- renderTable({
+  #   
+  #   forecast_data() %>%
+  #     group_by(replacement_year) %>%
+  #     summarise(
+  #       assets_to_replace = n(),
+  #       estimated_cost = sum(purchase_cost, na.rm = TRUE)
+  #     ) %>%
+  #     arrange(replacement_year)
+  #   
+  # })
+ #(edit:obsolete using reusable function)
+  
   output$forecast_summary <- renderTable({
-    
-    forecast_data() %>%
-      group_by(replacement_year) %>%
-      summarise(
-        assets_to_replace = n(),
-        estimated_cost = sum(purchase_cost, na.rm = TRUE)
-      ) %>%
-      arrange(replacement_year)
-    
+    summarise_forecast(forecast_data())
   })
- 
   
   #Passing my selected assets and lifespan to Rmd
   # https://shiny.posit.co/r/articles/build/generating-reports/

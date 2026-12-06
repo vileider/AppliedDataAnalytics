@@ -33,3 +33,17 @@ summarise_assets <- function(dataset) {
       .groups = "drop"
     )
 }
+
+
+
+# forecast summary as areusable function
+summarise_forecast <- function(dataset) {
+  dataset %>%
+    group_by(replacement_year) %>%
+    summarise(
+      assets_to_replace = n(),
+      estimated_cost = sum(purchase_cost, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(replacement_year)
+}

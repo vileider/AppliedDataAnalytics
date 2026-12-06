@@ -34,6 +34,8 @@ assets <- params$asset_data
 #   assets <- room_datasets %>%
 #     bind_rows(.id = "Location")
 # }
+#edit(obsolete i use reusable functon)
+
 if (is.null(assets)) {
   assets <- load_room_datasets("../data") %>%
     bind_rows(.id = "Location")
@@ -54,7 +56,7 @@ Equipment lifespan: `r params$lifespan` years .
 ```{r asset_summary, echo = FALSE}
 assets %>%
   # count(Location, name = "Assets") %>%
-  summarise_assets(assets) %>%
+  summarise_assets() %>%
   knitr::kable()
 ```
 
@@ -69,8 +71,10 @@ create_purchase_plot(assets)
 ```{r replacement_forecast, echo = FALSE}
 create_forecast_plot(forecast)
 ```
-
-
+```{r forecast_summary, echo = FALSE}
+summarise_forecast(forecast) %>%
+  knitr::kable()
+```
 
 ## Age of teh equipment
 
