@@ -38,12 +38,19 @@ summarise_assets <- function(dataset) {
 
 # forecast summary as areusable function
 summarise_forecast <- function(dataset) {
+  current_year <- lubridate::year(Sys.Date())
+  last_year <- max(current_year, dataset$replacement_year, na.rm = TRUE)
+
   dataset %>%
     group_by(replacement_year) %>%
     summarise(
       assets_to_replace = n(),
       estimated_cost = sum(purchase_cost, na.rm = TRUE),
       .groups = "drop"
+    ) %>%
+    tidyr::complete(
+      replacement_year = seq.int(current_year, last_year),
+      fill = list(assets_to_replace = 0L, estimated_cost = 0)
     ) %>%
     arrange(replacement_year)
 }

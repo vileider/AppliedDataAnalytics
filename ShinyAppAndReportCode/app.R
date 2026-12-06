@@ -113,8 +113,11 @@ server <- function(input, output, session) {
   # })
  #(edit:obsolete using reusable function)
   
+#I am showing table 2026 without the decimal places...
+# so I convert the year to text just for display.  
   output$forecast_summary <- renderTable({
-    summarise_forecast(forecast_data())
+    summarise_forecast(forecast_data()) %>%
+      mutate(replacement_year = as.character(replacement_year))
   })
   
   #Passing my selected assets and lifespan to Rmd

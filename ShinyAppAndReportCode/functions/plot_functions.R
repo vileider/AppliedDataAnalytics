@@ -21,7 +21,7 @@ create_purchase_plot <- function(dataset) {
 create_forecast_plot <- function(dataset, max_lifespan = 15) {
 
   # I need a dynamic range based on my purchase dates
-  min_year <- min(dataset$purchase_year, na.rm = TRUE)
+  min_year <- lubridate::year(Sys.Date())
   max_year <- max(dataset$purchase_year, na.rm = TRUE) + max_lifespan
 
   dataset %>%
