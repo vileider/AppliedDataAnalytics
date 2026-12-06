@@ -18,7 +18,7 @@ source("../functions/forecast_functions.R", local = TRUE)
 assets <- params$asset_data
 
 if (is.null(assets)) {
-  assets <- read_csv("..//data/room231.csv",
+  assets <- read_csv("../data/room231.csv",
                      show_col_types = FALSE)
 }
 
@@ -38,7 +38,7 @@ assets %>%
   knitr::kable()
 ```
 
-# Purchase History
+## Purchase History
 
 ```{r purchase_history, echo = FALSE}
 create_purchase_plot(assets)
