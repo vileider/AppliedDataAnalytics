@@ -23,3 +23,26 @@ storeroom <- asset_data %>%
 write_csv(room231, "data/room231.csv")
 write_csv(room233, "data/room233.csv")
 write_csv(storeroom, "data/storeroom.csv")
+
+library(tidyverse)
+
+# I will keep onyl collumns relevant to equipment purchase forcast
+asset_data <- read_csv("data/Computing_Rooms_Asset_Report.csv") %>%
+  select(model, purchase_cost, `Purchase Date`, Location)
+
+#Gettin rid of the locations after separating into 3 datasets
+room231 <- asset_data %>%
+  filter(Location == "IN-231") %>%
+  select(-Location)
+
+room233 <- asset_data %>%
+  filter(Location == "IN-233") %>%
+  select(-Location)
+
+storeroom <- asset_data %>%
+  filter(Location == "IN-231 (Store)") %>%
+  select(-Location)
+
+write_csv(room231, "data/room231.csv")
+write_csv(room233, "data/room233.csv")
+write_csv(storeroom,  "data/storeroom.csv")
