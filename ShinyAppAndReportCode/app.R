@@ -10,15 +10,16 @@ source("functions/plot_functions.R")
 source("functions/forecast_functions.R")
 source("functions/reusable_functions.R")
 #Starting the same approach as in week 9
+#(edit no longer need it, replaced with reusable funciton)
 # I want to load all my room datasets automatically
-room_files <- list.files(
-  "data",
-  pattern = "^(room231|room233|storeroom)\\.csv$",
-  full.names = TRUE
-)
-
-room_datasets <- room_files %>%
-  map(read_csv)
+# room_files <- list.files(
+#   "data",
+#   pattern = "^(room231|room233|storeroom)\\.csv$",
+#   full.names = TRUE
+# )
+# 
+# room_datasets <- room_files %>%
+#   map(read_csv)
 
 room_datasets <- load_room_datasets("data")
 #print(names(room_datasets))
@@ -71,9 +72,12 @@ server <- function(input, output, session) {
   })
   
   # lets see how many assets are in the selected rooms..
+  # output$asset_summary <- renderTable({
+  #   selected_assets() %>%
+  #     count(Location, name = "Assets")
+  # })
   output$asset_summary <- renderTable({
-    selected_assets() %>%
-      count(Location, name = "Assets")
+    summarise_assets(selected_assets())
   })
   # Now my forecast should react to selected rooms and lifespan
   forecast_data <- reactive({

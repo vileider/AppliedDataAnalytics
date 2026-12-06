@@ -17,3 +17,19 @@ load_room_datasets <- function(directory) {
 
   return(room_datasets)
 }
+
+
+# function that summarise equipment in each room
+summarise_assets <- function(dataset) {
+  dataset %>%
+    group_by(Location) %>%
+    summarise(
+      Assets = n(),
+      Total_cost = sum(purchase_cost, na.rm = TRUE),
+      Average_age = round(
+        mean(lubridate::year(Sys.Date()) -
+             lubridate::year(`Purchase Date`)), 1
+      ),
+      .groups = "drop"
+    )
+}

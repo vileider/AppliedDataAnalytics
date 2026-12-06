@@ -53,7 +53,8 @@ Equipment lifespan: `r params$lifespan` years .
 
 ```{r asset_summary, echo = FALSE}
 assets %>%
-  count(Location, name = "Assets") %>%
+  # count(Location, name = "Assets") %>%
+  summarise_assets(assets) %>%
   knitr::kable()
 ```
 
