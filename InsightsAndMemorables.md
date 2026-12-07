@@ -519,3 +519,22 @@ Reusing one R Markdown document allows me to generate multiple reports without d
 I did not realise that I could execute individual chunks by pressing the Run button inside an R Markdown document. I thought that Knit was the only way to execute the code.
 
 I also learned how to generate multiple HTML reports automatically, which will be particularly useful for my final Shiny application assessment.
+
+
+### Insights
+
+Separating functions into individual files makes larger projects easier to maintain and understand.
+
+Shiny reactivity allows users to explore different forecasting scenarios without changing the underlying code.
+
+R Markdown can act as a reusable reporting template, while Shiny controls the inputs and report generation.
+
+Forecasting replacement costs using original purchase prices has limitations, as future equipment prices may differ.
+
+Avoiding hardcoded values makes applications more flexible and reusable.
+
+### Memorables
+
+The most memorable part was seeing how the individual weekly exercises eventually came together into a complete application with a practical purpose.
+
+Another interesting moment was receiving Andrew's feedback about separating R Markdown from the processing logic. I initially wanted to keep everything inside one document, but I now understand why separating these responsibilities is a better approach, particularly when working on larger projects.

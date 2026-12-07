@@ -126,3 +126,14 @@ I experienced some difficulties with relative paths and recursive rendering. Ini
 I also discovered that I could execute individual R chunks using the Run button without knitting the entire document. This was something I was not aware of before.
 
 Eventually, I discovered that I could execute individual chunks by pressing the Run button. I then used a for loop to generate four separate HTML reports, one for each weather station.
+
+### Late Blog 4-7/12/2026
+Daily Log
+
+On Friday, I started working on my final Shiny Application and Report Code assessment. Although I already had a similar application for forecasting computer equipment replacement, I decided to build this one from scratch using the knowledge I gained throughout the module.
+
+On Saturday, I worked on separating my equipment data into three datasets representing Room 231, Room 233 and the Storeroom. I implemented the selection of multiple rooms and created visualisations for historical purchases and future equipment replacement. I also added a slider allowing the user to change the expected lifespan of equipment. I wanted to avoid hardcoding the years, so the visualisation adjusts dynamically based on the available data and lifespan.
+
+On Sunday, I focused on connecting Shiny with R Markdown and generating an HTML report containing four tabs. It was interesting to see how everything I had learned during the previous weeks could be combined into one practical application.
+
+On Monday, I received feedback from Andrew regarding Week 10. He suggested separating the report generation and data preparation from the R Markdown template itself. He also pointed out my incorrect use of headings in Markdown. His feedback reinforced the importance of separating responsibilities when organising a project.
